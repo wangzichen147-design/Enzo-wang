@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "avatar": { "type": "string" },
+        "photo_url": { "type": "string", "description": "User's default body photo for try-on" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Clothing items available for try-on",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "image_url": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "price", "image_url"]
+    },
+    "TryOnRecord": {
+      "title": "TryOnRecord",
+      "description": "Records of AI try-on generations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "inputPhoto": { "type": "string", "description": "Base64 or URL of the user's photo" },
+        "productImage": { "type": "string", "description": "URL of the product image" },
+        "outputPhoto": { "type": "string", "description": "Base64 or URL of the generated result" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "inputPhoto", "outputPhoto"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Product catalog"
+    },
+    "/tryon_records/{recordId}": {
+      "schema": "TryOnRecord",
+      "description": "History of try-on results"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "AI Virtual Try-On",
+  "description": "An AI-powered virtual fitting room that allows users to try on clothes using their own photos.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
